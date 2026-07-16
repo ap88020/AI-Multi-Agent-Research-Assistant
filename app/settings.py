@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     # Logging 
     LOG_LEVEL:str = "INFO"
 
+    #  Embedding Model
+    EMBEDDING_MODEL: str = "sentence-transformers/all-mpnet-base-v2"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore"

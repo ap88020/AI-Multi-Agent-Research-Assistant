@@ -1,30 +1,64 @@
-from app.logger import logger
-from llm.chat import  chat
-
-from llm.parser import parser
 from rag.loaders import DocumentLoader
+from rag.splitter import DocumentSplitter
 
-print(parser.get_format_instructions())
 
-def main():
-    documents = DocumentLoader.load(
-        "data/raw/AI.pdf"
+def main() -> None:
+    print("=" * 80)
+    print("AI Multi-Agent Research Assistant")
+    print("=" * 80)
+
+    # Load PDF
+    documents = DocumentLoader.load("data/raw/AI.pdf")
+
+    print(f"\n✅ Total Documents Loaded : {len(documents)}")
+
+    # Show first few pages
+    print("\n" + "=" * 80)
+    print("FIRST 3 DOCUMENTS")
+    print("=" * 80)
+
+    for i, doc in enumerate(documents[:3]):
+        print(f"\n📄 Document {i + 1}")
+        print("-" * 80)
+
+        content = doc.page_content.strip()
+
+        if content:
+            print(content[:500])
+        else:
+            print("⚠️ No text found on this page.")
+
+        print("\nMetadata:")
+        print(doc.metadata)
+
+    # Split documents
+    splitter = DocumentSplitter(
+        chunk_size=1000,
+        chunk_overlap=200,
     )
 
-    print(f"Loaded {len(documents)} documents\n")
+    chunks = splitter.split(documents)
 
-    first_docs = documents[0]
+    print("\n" + "=" * 80)
+    print("CHUNK INFORMATION")
+    print("=" * 80)
 
-    print("=" * 50)
-    print("CONTENT\n")
-    print(first_docs.page_content[:500])
+    print(f"\n✅ Total Chunks Created : {len(chunks)}")
 
-    print("\n")
+    # Display first 3 chunks
+    for i, chunk in enumerate(chunks[:3]):
+        print(f"\n🧩 Chunk {i + 1}")
+        print("-" * 80)
 
-    print("=" * 50)
-    print("METADATA\n")
-    print(first_docs.metadata)
+        content = chunk.page_content.strip()
 
+        if content:
+            print(content[:500])
+        else:
+            print("⚠️ Empty Chunk")
+
+        print("\nMetadata:")
+        print(chunk.metadata)
 
 
 if __name__ == "__main__":
