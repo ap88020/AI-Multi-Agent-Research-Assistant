@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     # Logging 
     LOG_LEVEL:str = "INFO"
 
+    # Data
+    VECTOR_DB_PATH: str = "data/chroma"
+
     #  Embedding Model
     EMBEDDING_MODEL: str = "sentence-transformers/all-mpnet-base-v2"
 

@@ -9,9 +9,6 @@ def main():
         "data/raw/AI.pdf"
     )
 
-    # Development Mode
-    documents = documents[:10]
-
     splitter = DocumentSplitter()
 
     chunks = splitter.split(documents)
@@ -20,13 +17,13 @@ def main():
 
     vectordb.add_documents(chunks)
 
+    collection = vectordb.get_vectorstore()._collection
+
+    print(f"Total vectors in Chroma: {collection.count()}")
+
     print("=" * 60)
-
     print("Documents stored successfully!")
-
-    print()
-
-    print(f"Chunks Stored : {len(chunks)}")
+    print(f"Chunks Stored: {len(chunks)}")
 
 
 if __name__ == "__main__":
